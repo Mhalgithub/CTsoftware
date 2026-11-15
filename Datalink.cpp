@@ -64,7 +64,7 @@ int Datalink::intializeserial(){
 
     // qs->setPort(QSerialPortInfo("\\\\.\\CNCA0"));
     // qs->setPortName(serialPortInfos[1].portName());
-    qs->setPortName("\\\\.\\COM3");
+    qs->setPortName("\\\\.\\CNCA0");
 
     // qDebug()<<QSerialPortInfo("\\\\.\\CNCA0").portName();
     qs->setBaudRate(9600);
@@ -148,7 +148,12 @@ QList<QByteArray> chunks = temp.split('\n');
 
         if(!chunk.isEmpty())handleinput(chunk);
     }
+#if LEGACY_INPUT
     mem->append(-1);
+#else
+    mem->append('\n');
+#endif
+
     mem->append(chunks.last());
 }
 void Datalink::handleinput(const QByteArray &input)
@@ -164,19 +169,18 @@ void Datalink::handleinput(const QByteArray &input)
     (*mseries)[series][j]=QPointF(static_cast<unsigned char>(input[2*j+1]),(unsigned char)(input[2*j+2]));
     }
 #else
-    static int ind=0,series=0;
+    static int series=0;
+    int ind=0;
     uint32_t adcAvg, dacValue;
-    if(input.at(0)!='S'){
-    sscanf(input.constData(), "%lu\t,%lu", (unsigned long *)&adcAvg, (unsigned long *)&dacValue);
-        if(ind>(*mseries)[series].size()){
-        (*mseries)[series].resizeForOverwrite(ind);//clearing or resizing for data
-        }
-        (*mseries)[series][ind]=QPointF(ind++,adcAvg);
+
+    if(sscanf(input.constData(), "%lu,%lu", (unsigned long *)&ind, (unsigned long *)&adcAvg)==2){
+        if((*mseries).size()<ind+1)(*mseries)[series].resizeForOverwrite(ind+1);//clearing or resizing for data
+        (*mseries)[series][ind]=QPointF(ind,adcAvg);
     }
-    else{
-        sscanf(input.constData(), "Series %d", &series);
-        (*mseries)[series].clear();
-        (*mseries)[series].resizeForOverwrite(512);
+    else if(sscanf(input.constData(), "Series %d", &series)==1){
+        // (*mseries)[series].clear();
+        qDebug()<<"HELLO";
+        qs->write("NICE",series);
         ind=0;
     }
 #endif

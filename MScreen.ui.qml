@@ -227,7 +227,7 @@ Rectangle {
                     }
                     axisY: ValueAxis {
                         min: 0
-                        max: 256
+                        max: 1023
                     }
                     Instantiator {
                         id: dataseriess
