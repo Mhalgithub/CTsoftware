@@ -37,6 +37,7 @@ Rectangle {
     ColumnLayout {
         id: splitView
         anchors.fill: parent
+
         // orientation: "Vertical"
         // handle: Item {
         //     id: handleDelegate
