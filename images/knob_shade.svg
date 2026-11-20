@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="256" height="256" viewBox="0 0 256 256">
+  <defs>
+    <radialGradient id="bodyShade" cx="32%" cy="23%" r="82%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".30"/>
+      <stop offset=".42" stop-color="#ffffff" stop-opacity=".07"/>
+      <stop offset=".78" stop-color="#000000" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".48"/>
+    </radialGradient>
+    <radialGradient id="capShade" cx="34%" cy="22%" r="86%">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".22"/>
+      <stop offset=".52" stop-color="#ffffff" stop-opacity=".025"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".42"/>
+    </radialGradient>
+    <linearGradient id="bezelShade" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffffff" stop-opacity=".52"/>
+      <stop offset=".28" stop-color="#ffffff" stop-opacity=".10"/>
+      <stop offset=".72" stop-color="#000000" stop-opacity=".16"/>
+      <stop offset="1" stop-color="#000000" stop-opacity=".52"/>
+    </linearGradient>
+    <filter id="dropShadow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <clipPath id="bodyClip"><circle cx="128" cy="128" r="115"/></clipPath>
+    <clipPath id="bezelClip"><circle cx="128" cy="128" r="91"/></clipPath>
+    <clipPath id="capClip"><circle cx="128" cy="128" r="82"/></clipPath>
+  </defs>
+
+  <!-- Drop shadow below the knob -->
+  <circle cx="128" cy="132" r="119" fill="#000000" opacity=".38" filter="url(#dropShadow)"/>
+
+  <!-- Soft volume shading, clipped to each surface -->
+  <g clip-path="url(#bodyClip)">
+    <circle cx="128" cy="128" r="115" fill="url(#bodyShade)"/>
+  </g>
+  <g clip-path="url(#bezelClip)">
+    <circle cx="128" cy="128" r="91" fill="url(#bezelShade)"/>
+  </g>
+  <g clip-path="url(#capClip)">
+    <circle cx="128" cy="128" r="82" fill="url(#capShade)"/>
+  </g>
+
+  <!-- Fine machined edge reflections -->
+  <circle cx="128" cy="128" r="112" fill="none" stroke="#d8dddf" stroke-opacity=".32" stroke-width="1.2"/>
+  <circle cx="128" cy="128" r="90" fill="none" stroke="#f0f2f3" stroke-opacity=".20" stroke-width="1"/>
+</svg>

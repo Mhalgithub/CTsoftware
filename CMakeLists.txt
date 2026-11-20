@@ -50,8 +50,11 @@ qt_add_qml_module(${CMAKE_PROJECT_NAME}
         simplehdlc_crc32.h
     RESOURCES
         images/Figure_1.png
+        images/knob.svg
+        images/knob_shade.svg
         RESOURCES icon.rc
         RESOURCES images/metacpan.ico
+
 )
 qt_add_resources(${CMAKE_PROJECT_NAME} "configuration"
     PREFIX "/"
