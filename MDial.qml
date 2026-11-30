@@ -190,6 +190,7 @@ Item {
         fillMode: Image.PreserveAspectFit
         smooth: true
         visible: root.faceSource != ""
+        opacity: 0.6
 
         z: 2
     }

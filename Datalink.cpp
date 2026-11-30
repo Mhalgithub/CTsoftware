@@ -46,25 +46,25 @@ int Datalink::intializeserial(){
     const auto serialPortInfos = QSerialPortInfo::availablePorts();
     for (int i=0;i<serialPortInfos.count();i++) {
         const auto &portInfo=serialPortInfos[i];
-        qDebug() << "\n"
-                 << "Port:" << portInfo.portName() << "\n"
-                 << "Location:" << portInfo.systemLocation() << "\n"
-                 << "Description:" << portInfo.description() << "\n"
-                 << "Manufacturer:" << portInfo.manufacturer() << "\n"
-                 << "Serial number:" << portInfo.serialNumber() << "\n"
-                 << "Vendor Identifier:"
-                 << (portInfo.hasVendorIdentifier()
-                         ? QByteArray::number(portInfo.vendorIdentifier(), 16)
-                         : QByteArray()) << "\n"
-                 << "Product Identifier:"
-                 << (portInfo.hasProductIdentifier()
-                         ? QByteArray::number(portInfo.productIdentifier(), 16)
-                         : QByteArray())<<"\n" << "System location : " << portInfo.systemLocation();
+        // qDebug() << "\n"
+        //          << "Port:" << portInfo.portName() << "\n"
+        //          << "Location:" << portInfo.systemLocation() << "\n"
+        //          << "Description:" << portInfo.description() << "\n"
+        //          << "Manufacturer:" << portInfo.manufacturer() << "\n"
+        //          << "Serial number:" << portInfo.serialNumber() << "\n"
+        //          << "Vendor Identifier:"
+        //          << (portInfo.hasVendorIdentifier()
+        //                  ? QByteArray::number(portInfo.vendorIdentifier(), 16)
+        //                  : QByteArray()) << "\n"
+        //          << "Product Identifier:"
+        //          << (portInfo.hasProductIdentifier()
+        //                  ? QByteArray::number(portInfo.productIdentifier(), 16)
+        //                  : QByteArray())<<"\n" << "System location : " << portInfo.systemLocation();
     }
 
     // qs->setPort(QSerialPortInfo("\\\\.\\CNCA0"));
     // qs->setPortName(serialPortInfos[1].portName());
-    qs->setPortName("\\\\.\\CNCA0");
+    qs->setPortName("\\\\.\\COM5");
 
     // qDebug()<<QSerialPortInfo("\\\\.\\CNCA0").portName();
     qs->setBaudRate(9600);

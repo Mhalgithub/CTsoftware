@@ -23,17 +23,6 @@ qt_add_executable(${CMAKE_PROJECT_NAME}
     Datalink.h]]
 )
 
-set(CMAKE_AUTORCC ON)
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -flto")
-set(CMAKE_C_FLAGS_RELEASE "${CMAKE_C_FLAGS_RELEASE} -flto")
-set(CMAKE_INTERPROCEDURAL_OPTIMIZATION TRUE)
-set(CMAKE_INTERPROCEDURAL_OPTIMIZATION_RELEASE TRUE)
-target_compile_options(CTsoftware PRIVATE -flto)
-target_link_options(CTsoftware PRIVATE -flto)
-# Enable section-based garbage collection
-set(CMAKE_CXX_FLAGS_RELEASE "${CMAKE_CXX_FLAGS_RELEASE} -ffunction-sections -fdata-sections -flto")
-set(CMAKE_SHARED_LINKER_FLAGS_RELEASE "${CMAKE_SHARED_LINKER_FLAGS_RELEASE} -Wl,--gc-sections -flto")
-set(CMAKE_EXE_LINKER_FLAGS_RELEASE "${CMAKE_EXE_LINKER_FLAGS_RELEASE} -Wl,--gc-sections -flto")
 
 qt_add_qml_module(${CMAKE_PROJECT_NAME}
     URI "CTsoftware"

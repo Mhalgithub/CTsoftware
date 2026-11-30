@@ -21,7 +21,7 @@ Rectangle {
             //         dials.SplitView.preferredWidth = target.width * 0.3
             tobeupdated.text = Datalink.intializeserial()
             // console.log(Datalink.getseries(0))
-            console.log(dataseriess.objectAt(0))
+            // console.log(dataseriess.objectAt(0))
             for (var i = 0; i < 10; i++) {
                 chartv.addSeries(dataseriess.objectAt(i))
             }
@@ -228,7 +228,7 @@ Rectangle {
                     }
                     axisY: ValueAxis {
                         min: 0
-                        max: 1023
+                        max : 35000
                     }
                     Instantiator {
                         id: dataseriess
@@ -345,13 +345,23 @@ Rectangle {
             Layout.fillHeight: true
             Layout.verticalStretchFactor: 1
             GridLayout {
+                rowSpacing: 5
+                columnSpacing: 5
+                Layout.margins: 5
                 anchors.fill: parent
+                anchors.leftMargin: 5
+                anchors.rightMargin: 5
+                anchors.topMargin: 5
+                anchors.bottomMargin: 5
                 rows: 2
                 columns: 5
 
                 CheckBox {
                     id: aA
                     text: qsTr("Anti aliasing")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     Connections {
                         function onPressed() {// console.log("data thread:" + Datalink.pthread())
                             // console.log("gui thread:" + rectangle1.thread)
@@ -374,6 +384,9 @@ Rectangle {
                 CheckBox {
                     id: pause
                     text: qsTr("Pause")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -389,6 +402,10 @@ Rectangle {
                 CheckBox {
                     id: fet
                     text: qsTr("FET(?)")
+                    Layout.preferredWidth: 100
+                    Layout.rowSpan: 1
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -404,6 +421,9 @@ Rectangle {
 
                 Slider {
                     id: interpolate
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     from: 5
                     to: 20
                     stepSize: 15
@@ -417,6 +437,9 @@ Rectangle {
                 CheckBox {
                     id: polarity
                     text: qsTr("Polarity(?)")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -425,6 +448,9 @@ Rectangle {
                 CheckBox {
                     id: bipolarity
                     text: qsTr("Bipolarity(?)")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -433,6 +459,9 @@ Rectangle {
                 CheckBox {
                     id: manuallimit
                     text: qsTr("Manual Y limit")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -441,6 +470,9 @@ Rectangle {
                 CheckBox {
                     id: lines
                     text: qsTr("Lines")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -449,6 +481,9 @@ Rectangle {
                 CheckBox {
                     id: freq
                     text: qsTr("1Hz/2Hz(example)")
+                    Layout.preferredWidth: 100
+                    Layout.fillHeight: true
+                    Layout.fillWidth: true
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
@@ -465,6 +500,18 @@ Rectangle {
                     ToolTip.visible: hovered ? true : false
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
+                    font.pixelSize: 14
+                    color : "black"
+
+                    Layout.fillHeight: true
+                    Layout.preferredWidth: 100
+                    Layout.fillWidth: true
+
+                    Connections {
+                        function onAccepted() {
+                            Datalink.write(parent.text)
+                        }
+                    }
                 }
             }
             // Layout.horizontalStretchFactor: 1

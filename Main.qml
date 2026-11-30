@@ -13,16 +13,16 @@ ApplicationWindow {
     height : 20
     }
     Keys.onPressed: function(event) {
-    switch(event.key){
-    case Qt.Key_F :
-        fileMenu.open()
-        console.log("hellio")
-        break
-    default : break
+    // switch(event.key){
+    // case Qt.Key_F :
+    //     fileMenu.open()
+    //     console.log("hellio")
+    //     break
+    // default : break
 
 
 
-    }
+    // }
 
     }
     Menu
