@@ -172,6 +172,11 @@ Item {
                 fillMode: Image.PreserveAspectFit
                 smooth: true
                 visible: root.hubSource != ""
+                MouseArea {
+                    anchors.fill: parent
+                    acceptedButtons: "NoButton"
+                    cursorShape: root.pressed ? "ClosedHandCursor" : "OpenHandCursor"
+                }
             }
         }
     }

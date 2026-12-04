@@ -10,8 +10,7 @@ Rectangle {
     id: rectangle1
     implicitWidth: 640
     implicitHeight: 480
-    width: 640
-    height: 480
+    color: "#101820"
     // visible: false
     // property real chartr: 0.8
     // property real dialr: 0.3
@@ -37,6 +36,7 @@ Rectangle {
     ColumnLayout {
         id: splitView
         anchors.fill: parent
+        spacing: 0
 
         // orientation: "Vertical"
         // handle: Item {
@@ -82,10 +82,11 @@ Rectangle {
             Layout.fillHeight: true
             Layout.verticalStretchFactor: 4
             // Layout.horizontalStretchFactor: 1
-            implicitHeight: 480 * 0.8
+            Layout.preferredHeight: rectangle1.height * 0.8
             z: 10
             RowLayout {
                 anchors.fill: parent
+                spacing: 0
                 Rectangle {
                     id: dials
                     color: "transparent"
@@ -101,14 +102,17 @@ Rectangle {
                         }
                         orientation: Gradient.Vertical
                     }
-                    implicitWidth: 640 * 0.2
+                    implicitWidth: rectangle1.width * 0.2
+                    Layout.preferredWidth: rectangle1.width * 0.2
+                    Layout.minimumWidth: rectangle1.width * 0.2
+                    Layout.maximumWidth: rectangle1.width * 0.2
                     Layout.horizontalStretchFactor: 1
-                    Layout.maximumWidth: 640 * 0.2
                     Layout.fillWidth: true
                     Layout.fillHeight: true
                     z: 10
                     ColumnLayout {
                         anchors.fill: parent
+                        spacing: 4
 
                         MDial {
                             id: dial
@@ -120,11 +124,6 @@ Rectangle {
                             Layout.fillHeight: false
                             // background: Item {}
                             ToolTip.visible: hovered ? true : false
-                            MouseArea {
-                                anchors.fill: parent
-                                acceptedButtons: "NoButton"
-                                cursorShape: parent.pressed ? "ClosedHandCursor" : "OpenHandCursor"
-                            }
                             ToolTip.text: "hello"
                             ToolTip.delay: 500
                             dtext: "V range"
@@ -139,11 +138,6 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.fillHeight: false
                             dtext: "I range"
-                            MouseArea {
-                                anchors.fill: parent
-                                acceptedButtons: "NoButton"
-                                cursorShape: parent.pressed ? "ClosedHandCursor" : "OpenHandCursor"
-                            }
                             ToolTip.visible: hovered ? true : false
                             ToolTip.text: "hello"
                             ToolTip.delay: 500
@@ -168,14 +162,17 @@ Rectangle {
                             Layout.fillWidth: true
                             Layout.fillHeight: false
                             dtext: "I count"
-                            MouseArea {
-                                anchors.fill: parent
-                                acceptedButtons: "NoButton"
-                                cursorShape: parent.pressed ? "ClosedHandCursor" : "OpenHandCursor"
-                            }
+                            // MouseArea {
+                            //     anchors.fill: parent
+                            //     acceptedButtons: "NoButton"
+                            //     cursorShape: parent.pressed ? "ClosedHandCursor" : "OpenHandCursor"
+                            // }
                             ToolTip.visible: hovered ? true : false
                             ToolTip.text: "hello"
                             ToolTip.delay: 500
+                            from: 0
+                            to: 9
+                            model: [1,2,3,4,5,6,7,8,9,10]
                         }
                     }
                 }
@@ -339,15 +336,20 @@ Rectangle {
         // }
         Rectangle {
             id: buttnpad
-            implicitHeight: 480 * 0.2
-            Layout.maximumHeight: 480 * 0.2
+            implicitHeight: rectangle1.height * 0.2
+            Layout.preferredHeight: rectangle1.height * 0.2
+            Layout.minimumHeight: rectangle1.height * 0.2
+            Layout.maximumHeight: rectangle1.height * 0.2
             Layout.fillWidth: true
             Layout.fillHeight: true
             Layout.verticalStretchFactor: 1
+            color: "#202c38"
+            border.color: "#354656"
+            border.width: 1
+
             GridLayout {
-                rowSpacing: 5
+                rowSpacing: 4
                 columnSpacing: 5
-                Layout.margins: 5
                 anchors.fill: parent
                 anchors.leftMargin: 5
                 anchors.rightMargin: 5
@@ -501,7 +503,7 @@ Rectangle {
                     ToolTip.text: "hello"
                     ToolTip.delay: 500
                     font.pixelSize: 14
-                    color : "black"
+                    color: "#f3f6f9"
 
                     Layout.fillHeight: true
                     Layout.preferredWidth: 100
@@ -515,7 +517,6 @@ Rectangle {
                 }
             }
             // Layout.horizontalStretchFactor: 1
-            color: "#e47da9ff"
         }
     }
 }

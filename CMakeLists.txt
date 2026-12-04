@@ -23,7 +23,19 @@ qt_add_executable(${CMAKE_PROJECT_NAME}
     Datalink.h]]
 )
 
-
+qt_add_qml_module(Datalink
+URI Datalink
+SOURCES
+Datalink.cpp
+Datalink.h)
+target_link_libraries(Datalink
+    PRIVATE
+    Qt6::Quick
+    Qt6::Widgets
+    Qt6::SerialPort
+    # Qt6::Charts
+    Qt6::Graphs
+)
 qt_add_qml_module(${CMAKE_PROJECT_NAME}
     URI "CTsoftware"
     QML_FILES
@@ -31,8 +43,8 @@ qt_add_qml_module(${CMAKE_PROJECT_NAME}
         MScreen.ui.qml
         MDial.qml
     SOURCES
-        Datalink.cpp
-        Datalink.h
+        # Datalink.cpp
+        # Datalink.h
         simplehdlc.h
         simplehdlc.c
         simplehdlc_crc32.c

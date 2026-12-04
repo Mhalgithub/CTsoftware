@@ -56,7 +56,7 @@ int main(int argc, char *argv[])
         []() { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
     Datalink datalink;
-    qmlRegisterSingletonInstance("CTsoftware", 1, 0, "Datalink", &datalink);
+    // qmlRegisterSingletonInstance("CTsoftware", 1, 0, "Datalink", &datalink);
     // qDebug()<<Datalink::showserials();
     // QQuickWindow::setGraphicsApi(QSGRendererInterface::OpenGL);
     engine.loadFromModule("CTsoftware", "Main");
